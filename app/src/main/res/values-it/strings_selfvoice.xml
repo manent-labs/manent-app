@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="self_voice_home_title">La tua voce</string>
+    <string name="self_voice_home_hint">Perché Omnesis ti riconosca nelle conversazioni registrate con questo telefono.</string>
+    <string name="self_voice_state_enrolled">Registrata</string>
+    <string name="self_voice_state_missing">Da registrare</string>
+    <string name="self_voice_state_stale">Da registrare di nuovo</string>
+    <string name="self_voice_state_not_ready">Modelli non pronti</string>
+    <string name="self_voice_open">La tua voce</string>
+
+    <string name="self_voice_screen_title">La tua voce</string>
+    <string name="self_voice_label">Voce</string>
+    <string name="self_voice_title">Fai conoscere la tua voce a Omnesis</string>
+    <string name="self_voice_lede">Leggi ad alta voce il brano qui sotto, da solo e in un posto tranquillo. Il gateway lo usa per riconoscerti nelle conversazioni registrate con questo telefono.</string>
+    <string name="self_voice_enrolled_on">Registrata il %1$s, con %2$d s di parlato.</string>
+    <string name="self_voice_none">Nessuna voce registrata.</string>
+    <string name="self_voice_stale">Il modello vocale del gateway è cambiato: registra di nuovo la tua voce.</string>
+    <string name="self_voice_not_ready">I modelli vocali del gateway non sono ancora pronti (spenti o ancora in download). Riprova tra qualche minuto.</string>
+    <string name="self_voice_delete">Elimina la voce</string>
+    <string name="self_voice_delete_title">Eliminare la tua voce?</string>
+    <string name="self_voice_delete_body">Il gateway smetterà di riconoscerti nelle nuove registrazioni finché non registri di nuovo la tua voce.</string>
+    <string name="self_voice_delete_confirm">Elimina</string>
+    <string name="self_voice_delete_keep">Annulla</string>
+    <string name="self_voice_deleting">Eliminazione…</string>
+
+    <string name="self_voice_read_label">Da leggere</string>
+    <string name="self_voice_read_title">Il brano</string>
+    <string name="self_voice_read_hint">Leggi con il tuo ritmo di sempre, fino in fondo: servono almeno %1$d s di parlato.</string>
+    <string name="self_voice_passage">Il mattino arriva piano sulla città. Le serrande dei negozi si alzano una dopo l\'altra e il fornaio sistema sul banco il pane ancora caldo. Al mercato si scaricano casse di arance e di pomodori, mentre qualcuno parla del tempo e qualcun altro conta il resto con calma. Nel parco un signore porta a spasso il cane e due ragazzi corrono lungo il viale. Verso le nove le strade si riempiono di voci, e la giornata comincia davvero.</string>
+    <string name="self_voice_record">Registra</string>
+    <string name="self_voice_record_again">Registra di nuovo</string>
+    <string name="self_voice_stop_send">Ferma e invia</string>
+    <string name="self_voice_cancel">Annulla</string>
+    <string name="self_voice_recording">Registrazione</string>
+    <string name="self_voice_sending">Invio…</string>
+    <string name="self_voice_at_least">almeno %1$s</string>
+    <string name="self_voice_mic_busy">Il microfono sta registrando una conversazione: ferma prima quella registrazione.</string>
+
+    <string name="self_voice_done">Fatto: la tua voce è registrata.</string>
+    <string name="self_voice_deleted">La tua voce è stata eliminata.</string>
+    <string name="self_voice_err_off">Il riconoscimento della tua voce è stato spento sul gateway.</string>
+    <string name="self_voice_err_unavailable">Il gateway non sa ancora distinguere le voci: i modelli vocali sono spenti o ancora in download. Riprova più tardi.</string>
+    <string name="self_voice_err_unreadable">Il gateway non è riuscito a leggere la registrazione. Riprova.</string>
+    <string name="self_voice_err_too_short">Il gateway ha sentito %1$d s di parlato, ne servono almeno %2$d. Leggi tutto il brano senza lunghe pause.</string>
+    <string name="self_voice_err_too_short_plain">Parlato insufficiente. Leggi tutto il brano senza lunghe pause.</string>
+    <string name="self_voice_err_several">Si sente più di una voce. Registrati da solo, in un posto tranquillo.</string>
+    <string name="self_voice_err_superseded">Nel frattempo la tua voce è stata eliminata o la funzione è stata spenta. Controlla e riprova.</string>
+    <string name="self_voice_err_send">Invio non riuscito: %1$s</string>
+    <string name="self_voice_err_delete">Eliminazione non riuscita: %1$s</string>
+    <string name="self_voice_too_short_here">Hai registrato solo %1$d s, ne servono almeno %2$d. Non ho inviato nulla: leggi tutto il brano.</string>
+    <string name="self_voice_mic_failed">Il microfono non ha registrato. Riprova.</string>
+    <string name="self_voice_mic_denied">Per registrare la tua voce Manent ha bisogno del permesso del microfono.</string>
+    <string name="self_voice_dismiss">Chiudi</string>
+
+    <string name="self_voice_not_paired">Collega prima un gateway Omnesis.</string>
+    <string name="self_voice_off">Il riconoscimento della tua voce è spento sul gateway. Chi lo gestisce può accenderlo impostando inference.recordings.selfVoice a match.</string>
+    <string name="self_voice_unsupported">Questo gateway non sa riconoscere la tua voce: aggiornalo.</string>
+    <string name="self_voice_check_failed">Il gateway non ha risposto: %1$s</string>
+    <string name="self_voice_checking">Verifica…</string>
+    <string name="self_voice_retry">Riprova</string>
+</resources>

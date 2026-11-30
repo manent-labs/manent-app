@@ -78,7 +78,7 @@ class PhoneInput(
 
     private fun configure(file: File): MediaRecorder {
         val r = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) MediaRecorder(context) else @Suppress("DEPRECATION") MediaRecorder()
-        r.setAudioSource(source())
+        r.setAudioSource(phoneMicSource(context))
         r.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
         r.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
         r.setAudioSamplingRate(PcmFormat.SAMPLE_RATE)
@@ -88,13 +88,6 @@ class PhoneInput(
         r.setOutputFile(file.path)
         r.setOnInfoListener { _, what, _ -> onInfo(what) }
         return r
-    }
-
-    /** Unprocessed where the device supports it, else the voice-recognition source: no gain control, no noise suppression. */
-    private fun source(): Int {
-        val audio = context.getSystemService(AudioManager::class.java)
-        val unprocessed = audio?.getProperty(AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED) == "true"
-        return if (unprocessed) MediaRecorder.AudioSource.UNPROCESSED else MediaRecorder.AudioSource.VOICE_RECOGNITION
     }
 
     private fun onInfo(what: Int) {
@@ -202,4 +195,14 @@ class PhoneInput(
     private companion object {
         const val TAG = "Manent:Mic"
     }
+}
+
+/**
+ * The microphone source recordings use: unprocessed where the device supports
+ * it, else the voice-recognition source. No gain control, no noise suppression.
+ */
+fun phoneMicSource(context: Context): Int {
+    val audio = context.getSystemService(AudioManager::class.java)
+    val unprocessed = audio?.getProperty(AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED) == "true"
+    return if (unprocessed) MediaRecorder.AudioSource.UNPROCESSED else MediaRecorder.AudioSource.VOICE_RECOGNITION
 }

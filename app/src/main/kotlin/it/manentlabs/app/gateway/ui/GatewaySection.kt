@@ -19,6 +19,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import it.manentlabs.app.R
 import it.manentlabs.app.gateway.StatusLine
+import it.manentlabs.app.selfvoice.ui.SelfVoiceRow
 import it.manentlabs.app.ui.theme.Fine
 import it.manentlabs.app.ui.theme.Manent
 import it.manentlabs.app.ui.theme.PrimaryButton
@@ -33,11 +34,13 @@ import it.manentlabs.app.ui.theme.StatusLine as StatusText
 fun GatewaySection(
     number: Int,
     onConnect: () -> Unit,
+    onSelfVoice: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: GatewayCardViewModel = hiltViewModel(),
 ) {
     val paired by viewModel.paired.collectAsStateWithLifecycle()
     val line by viewModel.statusLine.collectAsStateWithLifecycle()
+    val selfVoice by viewModel.selfVoiceStatus.collectAsStateWithLifecycle()
     val gateway = paired
 
     Section(
@@ -60,6 +63,7 @@ fun GatewaySection(
                 Spacer(Modifier.width(20.dp))
                 TextAction(stringResource(R.string.app_omnesis_disconnect), viewModel::disconnect, danger = true)
             }
+            selfVoice?.let { SelfVoiceRow(it, onSelfVoice) }
         }
     }
 }

@@ -56,12 +56,15 @@ internal fun classify(status: Int, body: String): GatewayError {
         401 -> GatewayError.Unauthorized()
         403 -> GatewayError.Forbidden(envelope?.error, envelope?.code)
         404 -> GatewayError.NotFound(envelope?.error)
-        else -> GatewayError.Server(status, envelope?.error ?: body, envelope?.code)
+        else -> GatewayError.Server(status, envelope?.error ?: body, envelope?.code, envelope?.detail)
     }
 }
 
-/** The gateway's `{ "error": …, "code": … }` reply; anything without a non-blank `error` is not one. */
-internal data class ErrorEnvelope(val error: String, val code: String?) {
+/**
+ * The gateway's `{ "error": …, "code": …, "detail": … }` reply; anything
+ * without a non-blank `error` is not one. [detail] is kept only when it is an object.
+ */
+internal data class ErrorEnvelope(val error: String, val code: String?, val detail: JsonObject? = null) {
     companion object {
         fun parse(body: String): ErrorEnvelope? {
             val root = try {
@@ -70,7 +73,7 @@ internal data class ErrorEnvelope(val error: String, val code: String?) {
                 null
             } ?: return null
             val error = root.text("error")?.trim()?.takeIf { it.isNotEmpty() } ?: return null
-            return ErrorEnvelope(error, root.text("code")?.takeIf { it.isNotBlank() })
+            return ErrorEnvelope(error, root.text("code")?.takeIf { it.isNotBlank() }, root["detail"] as? JsonObject)
         }
 
         private fun JsonObject.text(key: String) = (this[key] as? JsonPrimitive)?.takeIf { it.isString }?.content

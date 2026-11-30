@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The "Your voice" row in the Omnesis section on Home -->
+    <string name="self_voice_home_title">Your voice</string>
+    <string name="self_voice_home_hint">So that Omnesis knows you in conversations recorded with this phone.</string>
+    <string name="self_voice_state_enrolled">Enrolled</string>
+    <string name="self_voice_state_missing">Not enrolled</string>
+    <string name="self_voice_state_stale">Record it again</string>
+    <string name="self_voice_state_not_ready">Models not ready</string>
+    <string name="self_voice_open">Your voice</string>
+
+    <!-- The voice screen -->
+    <string name="self_voice_screen_title">Your voice</string>
+    <string name="self_voice_label">Voice</string>
+    <string name="self_voice_title">Teach Omnesis your voice</string>
+    <string name="self_voice_lede">Read the passage below aloud, alone and somewhere quiet. The gateway uses it to recognise you in conversations recorded with this phone.</string>
+    <!-- %1$s: date and time; %2$d: seconds of speech -->
+    <string name="self_voice_enrolled_on">Enrolled on %1$s, with %2$d s of speech.</string>
+    <string name="self_voice_none">No voice enrolled yet.</string>
+    <string name="self_voice_stale">The gateway\'s voice model has changed: record your voice again.</string>
+    <string name="self_voice_not_ready">The gateway\'s voice models are not ready yet (switched off or still downloading). Try again in a few minutes.</string>
+    <string name="self_voice_delete">Delete voice</string>
+    <string name="self_voice_delete_title">Delete your voice?</string>
+    <string name="self_voice_delete_body">The gateway will stop recognising you in new recordings until you record your voice again.</string>
+    <string name="self_voice_delete_confirm">Delete</string>
+    <string name="self_voice_delete_keep">Cancel</string>
+    <string name="self_voice_deleting">Deleting…</string>
+
+    <string name="self_voice_read_label">Read aloud</string>
+    <string name="self_voice_read_title">The passage</string>
+    <!-- %1$d: seconds of speech the gateway needs -->
+    <string name="self_voice_read_hint">Read at your usual pace, all the way to the end: at least %1$d s of speech are needed.</string>
+    <string name="self_voice_passage">Morning comes slowly to the town. One by one the shop shutters roll up, and the baker sets out bread that is still warm. At the market, crates of oranges and tomatoes are unloaded while someone talks about the weather and someone else counts out the change without hurry. In the park, a man walks his dog and two boys run along the avenue. By nine the streets are full of voices, and the day has really begun.</string>
+    <string name="self_voice_record">Record</string>
+    <string name="self_voice_record_again">Record again</string>
+    <string name="self_voice_stop_send">Stop and send</string>
+    <string name="self_voice_cancel">Cancel</string>
+    <string name="self_voice_recording">Recording</string>
+    <string name="self_voice_sending">Sending…</string>
+    <!-- %1$s: the minimum, as m:ss -->
+    <string name="self_voice_at_least">at least %1$s</string>
+    <string name="self_voice_mic_busy">The microphone is recording a conversation: stop that recording first.</string>
+
+    <!-- What happened, under the controls -->
+    <string name="self_voice_done">Done: your voice is enrolled.</string>
+    <string name="self_voice_deleted">Your voice was deleted.</string>
+    <string name="self_voice_err_off">Recognising your voice has been switched off on the gateway.</string>
+    <string name="self_voice_err_unavailable">The gateway cannot tell voices apart yet: its voice models are off or still downloading. Try again later.</string>
+    <string name="self_voice_err_unreadable">The gateway could not read the recording. Try again.</string>
+    <!-- %1$d: seconds of speech heard; %2$d: seconds needed -->
+    <string name="self_voice_err_too_short">The gateway heard %1$d s of speech; at least %2$d are needed. Read the whole passage without long pauses.</string>
+    <string name="self_voice_err_too_short_plain">Not enough speech. Read the whole passage without long pauses.</string>
+    <string name="self_voice_err_several">More than one voice can be heard. Record yourself alone, somewhere quiet.</string>
+    <string name="self_voice_err_superseded">Meanwhile your voice was deleted or the feature was switched off. Check and try again.</string>
+    <!-- %1$s: why -->
+    <string name="self_voice_err_send">Sending failed: %1$s</string>
+    <!-- %1$s: why -->
+    <string name="self_voice_err_delete">Deleting failed: %1$s</string>
+    <!-- %1$d: seconds recorded; %2$d: seconds needed -->
+    <string name="self_voice_too_short_here">Only %1$d s recorded; at least %2$d are needed. Nothing was sent: read the whole passage.</string>
+    <string name="self_voice_mic_failed">The microphone did not record. Try again.</string>
+    <string name="self_voice_mic_denied">Manent needs the microphone permission to record your voice.</string>
+    <string name="self_voice_dismiss">Dismiss</string>
+
+    <!-- When the screen cannot offer enrolment -->
+    <string name="self_voice_not_paired">Connect an Omnesis gateway first.</string>
+    <string name="self_voice_off">Recognising your voice is off on the gateway. Its owner can switch it on with inference.recordings.selfVoice set to match.</string>
+    <string name="self_voice_unsupported">This gateway cannot recognise your voice: update it.</string>
+    <!-- %1$s: why -->
+    <string name="self_voice_check_failed">The gateway did not answer: %1$s</string>
+    <string name="self_voice_checking">Checking…</string>
+    <string name="self_voice_retry">Try again</string>
+</resources>

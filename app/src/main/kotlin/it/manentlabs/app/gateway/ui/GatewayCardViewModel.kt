@@ -7,7 +7,10 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import it.manentlabs.app.gateway.Gateway
 import it.manentlabs.app.gateway.PairedGateway
+import it.manentlabs.app.gateway.SelfVoiceStatus
 import it.manentlabs.app.gateway.StatusLine
+import it.manentlabs.app.selfvoice.SelfVoice
+import it.manentlabs.app.selfvoice.SelfVoiceCheck
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -17,23 +20,36 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/** The Omnesis card: the pairing, its status line, and checking or disconnecting. */
+/** The Omnesis card: the pairing, its status line, the user's voice, and checking or disconnecting. */
 @HiltViewModel
-class GatewayCardViewModel @Inject constructor(private val gateway: Gateway) : ViewModel() {
+class GatewayCardViewModel @Inject constructor(
+    private val gateway: Gateway,
+    private val selfVoice: SelfVoice,
+) : ViewModel() {
     val paired: StateFlow<PairedGateway?> = gateway.paired
 
     val statusLine: StateFlow<StatusLine> = gateway.status.map(StatusLine::of)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_DELAY_MS), StatusLine.of(gateway.status.value))
 
+    /** The user's voice on the gateway, only while the gateway looks for it in recordings. */
+    val selfVoiceStatus: StateFlow<SelfVoiceStatus?> = selfVoice.check
+        .map { check -> (check as? SelfVoiceCheck.Answered)?.status?.takeIf { it.matching } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_DELAY_MS), null)
+
     init {
         // Every new pairing (and the one found at startup) is checked once.
         viewModelScope.launch {
-            gateway.paired.filterNotNull().distinctUntilChanged().collect { gateway.refreshStatus() }
+            gateway.paired.filterNotNull().distinctUntilChanged().collect { refresh() }
         }
     }
 
     fun check() {
-        viewModelScope.launch { gateway.refreshStatus() }
+        viewModelScope.launch { refresh() }
+    }
+
+    private suspend fun refresh() {
+        gateway.refreshStatus()
+        selfVoice.refresh()
     }
 
     fun disconnect() {

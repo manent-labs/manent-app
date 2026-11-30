@@ -25,12 +25,17 @@ import it.manentlabs.app.wearable.omi.ui.OmiSection
 
 /** One page, in numbered sections: the pendant, recordings, voice commands, the Omnesis gateway. */
 @Composable
-fun HomeScreen(onConnectGateway: () -> Unit, onRecordings: () -> Unit, onVoiceCommands: () -> Unit) {
+fun HomeScreen(
+    onConnectGateway: () -> Unit,
+    onRecordings: () -> Unit,
+    onVoiceCommands: () -> Unit,
+    onSelfVoice: () -> Unit,
+) {
     ManentPage {
         OmiSection(number = 1)
         RecordingsSection(number = 2, onOpen = onRecordings)
         VoiceSection(number = 3, onSettings = onVoiceCommands)
-        GatewaySection(number = 4, onConnect = onConnectGateway)
+        GatewaySection(number = 4, onConnect = onConnectGateway, onSelfVoice = onSelfVoice)
         Footer()
     }
 }

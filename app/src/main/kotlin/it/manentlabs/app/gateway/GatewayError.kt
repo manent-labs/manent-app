@@ -2,6 +2,7 @@
 
 package it.manentlabs.app.gateway
 
+import kotlinx.serialization.json.JsonObject
 import java.io.IOException
 
 /**
@@ -24,9 +25,10 @@ sealed class GatewayError(message: String, cause: Throwable? = null) : Exception
 
     /**
      * Any other non-2xx answer. [body] is the gateway's error text, or the raw
-     * body when the answer was not the gateway's error envelope.
+     * body when the answer was not the gateway's error envelope; [detail] is
+     * the envelope's structured detail, when it has one.
      */
-    class Server(val status: Int, val body: String, val code: String?) :
+    class Server(val status: Int, val body: String, val code: String?, val detail: JsonObject? = null) :
         GatewayError(body.ifBlank { "HTTP $status" })
 
     /** A 2xx answer whose body is not the expected shape. */

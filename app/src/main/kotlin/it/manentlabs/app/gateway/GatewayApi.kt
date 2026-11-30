@@ -158,6 +158,30 @@ class GatewayApi internal constructor(
         }
     }
 
+    /** E12: whether the gateway recognises the user's own voice, and the profile it holds. */
+    suspend fun selfVoice(): SelfVoiceStatus {
+        val request = get("recordings", "self-voice").header("Cache-Control", "no-store").build()
+        return clients.standard.exchange(request) { GatewayJson.decodeFromString(SelfVoiceStatus.serializer(), it) }
+    }
+
+    /**
+     * E13: enrols the user's voice from [audio], an AAC clip in MPEG-4 of them
+     * reading aloud alone. The answer is the new status; a refusal is a
+     * [GatewayError.Server] whose code [SelfVoiceRefusal.of] reads.
+     */
+    suspend fun enrolSelfVoice(audio: File): SelfVoiceStatus {
+        val form = MultipartBody.Builder().setType(MultipartBody.FORM)
+            .addFormDataPart("audio", audio.name, audio.asRequestBody(AUDIO_MP4))
+            .build()
+        val request = request("recordings", "self-voice").put(form).build()
+        return clients.long.exchange(request) { GatewayJson.decodeFromString(SelfVoiceStatus.serializer(), it) }
+    }
+
+    /** E14: deletes the enrolled voice. */
+    suspend fun deleteSelfVoice() {
+        clients.standard.exchange(request("recordings", "self-voice").delete().build()) {}
+    }
+
     private fun decodeSpeakers(body: String) = GatewayJson.decodeFromString(SpeakerList.serializer(), body).speakers
 
     private inline fun <reified T> json(value: T): RequestBody =
