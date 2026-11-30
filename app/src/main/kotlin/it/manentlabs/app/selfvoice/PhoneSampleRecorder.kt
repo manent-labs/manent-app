@@ -14,15 +14,16 @@ import java.io.File
 import javax.inject.Inject
 
 /**
- * Records one voice sample from the phone's microphone into an m4a: AAC mono
+ * Records a voice sample from the phone's microphone into an m4a: AAC mono
  * at 16 kHz, from the same source as recordings, so the gateway hears the
  * user as it will in them. Use from the main thread.
  */
-class VoiceSampleRecorder @Inject constructor(@ApplicationContext private val context: Context) {
+class PhoneSampleRecorder @Inject constructor(@ApplicationContext private val context: Context) : SampleSource {
     private var recorder: MediaRecorder? = null
 
-    /** Starts writing to [file]; false when the microphone did not open. */
-    fun start(file: File): Boolean {
+    override val lost: Boolean get() = false
+
+    override fun start(file: File): Boolean {
         cancel()
         file.delete()
         val r = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) MediaRecorder(context) else @Suppress("DEPRECATION") MediaRecorder()
@@ -46,8 +47,7 @@ class VoiceSampleRecorder @Inject constructor(@ApplicationContext private val co
         }
     }
 
-    /** Stops and closes the file; false when it holds no audio. */
-    fun stop(): Boolean {
+    override fun stop(): Boolean {
         val r = recorder ?: return false
         recorder = null
         val stopped = try {
@@ -61,12 +61,11 @@ class VoiceSampleRecorder @Inject constructor(@ApplicationContext private val co
         return stopped
     }
 
-    /** Stops without keeping anything usable; the caller deletes the file. */
-    fun cancel() {
+    override fun cancel() {
         stop()
     }
 
     private companion object {
-        const val TAG = "Manent:VoiceSample"
+        const val TAG = "Manent:PhoneSample"
     }
 }

@@ -16,8 +16,12 @@ import it.manentlabs.app.selfvoice.EnrolOutcome
 import it.manentlabs.app.selfvoice.SampleLength
 import it.manentlabs.app.selfvoice.SelfVoice
 import it.manentlabs.app.selfvoice.SelfVoiceCheck
-import it.manentlabs.app.selfvoice.VoiceSampleRecorder
+import it.manentlabs.app.selfvoice.PhoneSampleRecorder
+import it.manentlabs.app.selfvoice.SampleSource
+import it.manentlabs.app.selfvoice.WearableSampleRecorder
 import it.manentlabs.app.wearable.RecordingInput
+import it.manentlabs.app.wearable.Wearable
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -59,6 +63,9 @@ sealed interface Notice {
 
     data object MicFailed : Notice
 
+    /** The wearable could not stream, or its link dropped during the sample. */
+    data object WearableFailed : Notice
+
     data object MicDenied : Notice
 
     data object NotPaired : Notice
@@ -68,12 +75,31 @@ sealed interface Notice {
 class SelfVoiceViewModel @Inject constructor(
     @ApplicationContext context: Context,
     private val selfVoice: SelfVoice,
-    private val sampler: VoiceSampleRecorder,
+    private val phone: PhoneSampleRecorder,
+    private val worn: WearableSampleRecorder,
     recorder: Recorder,
+    wearable: Wearable,
 ) : ViewModel() {
     private val sample = File(context.cacheDir, "self-voice.m4a")
     private var startedAt = 0L
     private var ticker: Job? = null
+    private var sampler: SampleSource? = null
+
+    /** What to call the wearable, such as "Omi". */
+    val wearableName: String = wearable.audio.name
+
+    /** Whether the wearable can stream now. */
+    val wearableReady: StateFlow<Boolean> = wearable.audio.ready
+
+    private val picked = MutableStateFlow<RecordingInput?>(null)
+
+    /**
+     * Where the next sample comes from: what the user picked, else the
+     * wearable when it is linked, since that is what recordings hear.
+     */
+    val input: StateFlow<RecordingInput> = combine(picked, wearable.audio.ready) { choice, ready ->
+        if (!ready) RecordingInput.PHONE else choice ?: RecordingInput.WEARABLE
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, RecordingInput.PHONE)
 
     val check: StateFlow<SelfVoiceCheck> = selfVoice.check
         .stateIn(viewModelScope, SharingStarted.Eagerly, SelfVoiceCheck.Checking)
@@ -97,13 +123,23 @@ class SelfVoiceViewModel @Inject constructor(
         viewModelScope.launch { selfVoice.refresh() }
     }
 
+    fun pickInput(choice: RecordingInput) {
+        if (_take.value == Take.Idle) picked.value = choice
+    }
+
+    /** Whether [record] needs the microphone permission first. */
+    val needsMicrophone: Boolean get() = input.value == RecordingInput.PHONE
+
     fun record() {
-        if (_take.value != Take.Idle || micBusy.value) return
+        val onPhone = input.value == RecordingInput.PHONE
+        if (_take.value != Take.Idle || (onPhone && micBusy.value)) return
         _notice.value = null
-        if (!sampler.start(sample)) {
-            _notice.value = Notice.MicFailed
+        val source = if (onPhone) phone else worn
+        if (!source.start(sample)) {
+            _notice.value = if (onPhone) Notice.MicFailed else Notice.WearableFailed
             return
         }
+        sampler = source
         startedAt = SystemClock.elapsedRealtime()
         _take.value = Take.Recording(0)
         ticker = viewModelScope.launch {
@@ -111,6 +147,12 @@ class SelfVoiceViewModel @Inject constructor(
                 delay(TICK_MS)
                 val elapsed = SystemClock.elapsedRealtime() - startedAt
                 _take.value = Take.Recording(elapsed)
+                if (sampler?.lost == true) {
+                    stopTicker()
+                    sampler?.cancel()
+                    finish(Notice.WearableFailed)
+                    break
+                }
                 if (elapsed >= SampleLength.MAX_MS) {
                     stopAndSend()
                     break
@@ -123,10 +165,11 @@ class SelfVoiceViewModel @Inject constructor(
         if (_take.value !is Take.Recording) return
         val elapsed = SystemClock.elapsedRealtime() - startedAt
         stopTicker()
-        val hasAudio = sampler.stop()
+        val source = sampler ?: return
+        val hasAudio = source.stop()
         val minSpeechMs = (check.value as? SelfVoiceCheck.Answered)?.status?.minSpeechMs ?: DEFAULT_MIN_SPEECH_MS
         when {
-            !hasAudio -> finish(Notice.MicFailed)
+            !hasAudio -> finish(if (source === phone) Notice.MicFailed else Notice.WearableFailed)
             !SampleLength.longEnough(elapsed, minSpeechMs) -> finish(Notice.TooShortHere(elapsed, minSpeechMs))
             else -> send()
         }
@@ -136,7 +179,7 @@ class SelfVoiceViewModel @Inject constructor(
     fun cancel() {
         if (_take.value !is Take.Recording) return
         stopTicker()
-        sampler.cancel()
+        sampler?.cancel()
         finish(null)
     }
 
@@ -175,6 +218,7 @@ class SelfVoiceViewModel @Inject constructor(
     }
 
     private fun finish(notice: Notice?) {
+        sampler = null
         sample.delete()
         _take.value = Take.Idle
         _notice.value = notice
@@ -187,7 +231,7 @@ class SelfVoiceViewModel @Inject constructor(
 
     override fun onCleared() {
         stopTicker()
-        sampler.cancel()
+        sampler?.cancel()
         sample.delete()
     }
 

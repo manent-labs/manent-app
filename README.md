@@ -24,7 +24,7 @@ Everything is in one module, `app/`, package `it.manentlabs.app`:
 | `audio/` | Opus decoding, resampling to 16 kHz, voice activity (Silero VAD), AAC files, the fan-out that lets several parts of the app hear one wearable |
 | `recording/` | The recorder, its foreground service, the upload queue and the worker that sends it to the gateway |
 | `gateway/` | A small client of the Omnesis gateway: pairing, certificate pinning, the calls the app makes |
-| `selfvoice/` | "Your voice": a sample of the user reading aloud, sent to the gateway so it recognises them in recordings |
+| `selfvoice/` | "Your voice": a sample of the user reading aloud, from the wearable or the phone, sent to the gateway so it recognises them in recordings |
 | `voice/` | Wake words (openWakeWord models on ONNX Runtime), command capture, Home Assistant, Hermes Agent, webhooks, phone actions |
 | `speech/` | Replies read aloud |
 | `security/` | Secrets sealed with a key in the Android Keystore |

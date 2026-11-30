@@ -39,6 +39,7 @@ internal object SelfVoiceText {
             SampleLength.seconds(notice.minSpeechMs).toInt(),
         )
         Notice.MicFailed -> stringResource(R.string.self_voice_mic_failed)
+        Notice.WearableFailed -> stringResource(R.string.self_voice_wearable_failed)
         Notice.MicDenied -> stringResource(R.string.self_voice_mic_denied)
         Notice.NotPaired -> stringResource(R.string.self_voice_not_paired)
     }

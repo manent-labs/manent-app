@@ -70,4 +70,8 @@
     <string name="self_voice_check_failed">The gateway did not answer: %1$s</string>
     <string name="self_voice_checking">Checking…</string>
     <string name="self_voice_retry">Try again</string>
+    <string name="self_voice_input_label">Listen with</string>
+    <string name="self_voice_input_phone">Phone</string>
+    <string name="self_voice_input_hint">Pick what you record conversations with: Omnesis recognises you best through the same microphone.</string>
+    <string name="self_voice_wearable_failed">The wearable sent no audio or lost its link. Check it is connected and try again.</string>
 </resources>

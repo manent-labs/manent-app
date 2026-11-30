@@ -58,4 +58,8 @@
     <string name="self_voice_check_failed">Il gateway non ha risposto: %1$s</string>
     <string name="self_voice_checking">Verifica…</string>
     <string name="self_voice_retry">Riprova</string>
+    <string name="self_voice_input_label">Ascolta con</string>
+    <string name="self_voice_input_phone">Telefono</string>
+    <string name="self_voice_input_hint">Scegli con cosa registri le conversazioni: Omnesis ti riconosce meglio attraverso lo stesso microfono.</string>
+    <string name="self_voice_wearable_failed">Il ciondolo non ha mandato audio o si è scollegato. Controlla che sia connesso e riprova.</string>
 </resources>

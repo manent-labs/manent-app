@@ -41,6 +41,8 @@ import it.manentlabs.app.gateway.ui.GatewayText
 import it.manentlabs.app.recording.RecordingDates
 import it.manentlabs.app.selfvoice.SampleLength
 import it.manentlabs.app.selfvoice.SelfVoiceCheck
+import it.manentlabs.app.ui.theme.ChoiceChip
+import it.manentlabs.app.ui.theme.Eyebrow
 import it.manentlabs.app.ui.theme.Fine
 import it.manentlabs.app.ui.theme.Manent
 import it.manentlabs.app.ui.theme.ManentPage
@@ -52,6 +54,7 @@ import it.manentlabs.app.ui.theme.Section
 import it.manentlabs.app.ui.theme.StatusLine
 import it.manentlabs.app.ui.theme.StatusTone
 import it.manentlabs.app.ui.theme.TextAction
+import it.manentlabs.app.wearable.RecordingInput
 import java.time.Instant
 import java.time.ZoneId
 
@@ -66,6 +69,8 @@ fun SelfVoiceScreen(onBack: () -> Unit, viewModel: SelfVoiceViewModel = hiltView
     val take by viewModel.take.collectAsStateWithLifecycle()
     val notice by viewModel.notice.collectAsStateWithLifecycle()
     val micBusy by viewModel.micBusy.collectAsStateWithLifecycle()
+    val input by viewModel.input.collectAsStateWithLifecycle()
+    val wearableReady by viewModel.wearableReady.collectAsStateWithLifecycle()
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
 
     // Leaving the screen drops a sample half read: it would go on recording unseen.
@@ -76,7 +81,7 @@ fun SelfVoiceScreen(onBack: () -> Unit, viewModel: SelfVoiceViewModel = hiltView
     }
     val onRecord = {
         val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
-        if (granted) viewModel.record() else microphone.launch(Manifest.permission.RECORD_AUDIO)
+        if (granted || !viewModel.needsMicrophone) viewModel.record() else microphone.launch(Manifest.permission.RECORD_AUDIO)
     }
 
     ManentPage(title = stringResource(R.string.self_voice_screen_title), onBack = onBack) {
@@ -90,7 +95,8 @@ fun SelfVoiceScreen(onBack: () -> Unit, viewModel: SelfVoiceViewModel = hiltView
             status = status,
             take = take,
             notice = notice,
-            micBusy = micBusy,
+            micBusy = micBusy && input == RecordingInput.PHONE,
+            inputs = if (wearableReady) InputPick(input, viewModel.wearableName, viewModel::pickInput) else null,
             onRecord = onRecord,
             onStop = viewModel::stopAndSend,
             onCancel = viewModel::cancel,
@@ -172,6 +178,7 @@ private fun PassageSection(
     take: Take,
     notice: Notice?,
     micBusy: Boolean,
+    inputs: InputPick?,
     onRecord: () -> Unit,
     onStop: () -> Unit,
     onCancel: () -> Unit,
@@ -204,6 +211,7 @@ private fun PassageSection(
             }
             Take.Sending -> PrimaryButton(stringResource(R.string.self_voice_sending), {}, enabled = false)
             Take.Idle, Take.Deleting -> {
+                if (inputs != null) InputChips(inputs)
                 val again = status.profile != null
                 PrimaryButton(
                     stringResource(if (again) R.string.self_voice_record_again else R.string.self_voice_record),
@@ -214,6 +222,21 @@ private fun PassageSection(
             }
         }
         if (notice != null) NoticeLine(notice, onDismiss)
+    }
+}
+
+/** The wearable and the phone to choose from, while the wearable is linked. */
+private class InputPick(val current: RecordingInput, val wearableName: String, val onPick: (RecordingInput) -> Unit)
+
+@Composable
+private fun InputChips(pick: InputPick) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Eyebrow(stringResource(R.string.self_voice_input_label))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            ChoiceChip(pick.wearableName, pick.current == RecordingInput.WEARABLE, { pick.onPick(RecordingInput.WEARABLE) })
+            ChoiceChip(stringResource(R.string.self_voice_input_phone), pick.current == RecordingInput.PHONE, { pick.onPick(RecordingInput.PHONE) })
+        }
+        Fine(stringResource(R.string.self_voice_input_hint))
     }
 }
 
