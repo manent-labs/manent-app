@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="known_voices_home_title">Altre voci</string>
+    <string name="known_voices_home_hint">Perché Omnesis riconosca le persone che registri spesso.</string>
+    <string name="known_voices_state_empty">Nessuna registrata</string>
+    <plurals name="known_voices_state_count">
+        <item quantity="one">%1$d registrata</item>
+        <item quantity="other">%1$d registrate</item>
+    </plurals>
+    <plurals name="known_voices_state_stale_count">
+        <item quantity="one">%1$d da aggiornare</item>
+        <item quantity="other">%1$d da aggiornare</item>
+    </plurals>
+    <string name="known_voices_open">Altre voci</string>
+
+    <string name="known_voices_screen_title">Altre voci</string>
+    <string name="known_voices_label">Voci</string>
+    <string name="known_voices_title">Fai conoscere altre voci a Omnesis</string>
+    <string name="known_voices_lede">Registra le persone con cui parli spesso, come i familiari. Ognuna legge un breve brano ad alta voce perché il gateway la riconosca nelle nuove registrazioni.</string>
+    <string name="known_voices_add">Aggiungi una voce</string>
+
+    <string name="known_voices_list_label">Registrate</string>
+    <string name="known_voices_list_title">Voci salvate</string>
+    <string name="known_voices_empty">Nessun\'altra voce registrata.</string>
+    <string name="known_voices_unnamed">Persona rimossa</string>
+    <string name="known_voices_stale">Il modello vocale del gateway è cambiato: registra di nuovo questa voce.</string>
+    <string name="known_voices_enrol_again">Registra di nuovo</string>
+    <string name="known_voices_delete">Elimina</string>
+    <string name="known_voices_delete_title">Eliminare la voce di %1$s?</string>
+    <string name="known_voices_delete_title_plain">Eliminare questa voce?</string>
+    <string name="known_voices_delete_body">Il gateway smetterà di riconoscerla nelle nuove registrazioni finché non registri di nuovo la sua voce.</string>
+
+    <string name="known_voices_who_label">Chi</string>
+    <string name="known_voices_who_title">Di chi è questa voce?</string>
+    <string name="known_voices_who_lede">Collega la voce a una persona in Omnesis, oppure scrivi un nome.</string>
+    <string name="known_voices_who_person">Persona in Omnesis</string>
+    <string name="known_voices_who_name">Scrivi un nome</string>
+    <string name="known_voices_people_forbidden">Questo abbinamento non può leggere le persone in Omnesis: scrivi un nome.</string>
+    <string name="known_voices_search_label">Cerca persone</string>
+    <string name="known_voices_search_placeholder">Scrivi un nome…</string>
+    <string name="known_voices_searching">Ricerca…</string>
+    <string name="known_voices_search_empty">Nessuna persona trovata. Puoi scrivere un nome.</string>
+    <string name="known_voices_search_failed">Impossibile cercare le persone: %1$s</string>
+    <string name="known_voices_person_enrolled_hint">Ha già una voce registrata</string>
+    <string name="known_voices_name_label">Nome</string>
+    <string name="known_voices_name_placeholder">Il suo nome</string>
+    <string name="known_voices_name_hint">Fino a %1$d caratteri.</string>
+    <string name="known_voices_name_too_long">Usa al massimo %1$d caratteri.</string>
+    <string name="known_voices_continue">Continua</string>
+
+    <string name="known_voices_read_title">Registra la voce di %1$s</string>
+    <string name="known_voices_read_title_plain">Registra questa voce</string>
+    <string name="known_voices_read_lede">Chiedi di leggere ad alta voce il brano qui sotto, senza altre voci attorno e in un posto tranquillo.</string>
+    <string name="known_voices_read_hint">Leggi con un ritmo normale, fino in fondo: servono almeno %1$d s di parlato.</string>
+    <string name="known_voices_input_hint">Scegli con cosa registri le conversazioni: Omnesis riconosce meglio le voci attraverso lo stesso microfono.</string>
+    <string name="known_voices_change_person">Torna alla scelta</string>
+
+    <string name="known_voices_done">Fatto: la voce di %1$s è registrata.</string>
+    <string name="known_voices_done_plain">Fatto: la voce è registrata.</string>
+    <string name="known_voices_deleted">La voce è stata eliminata.</string>
+    <string name="known_voices_err_off">Il riconoscimento delle altre voci è stato spento sul gateway.</string>
+    <string name="known_voices_err_several">Si sente più di una voce. Registra una persona da sola, in un posto tranquillo.</string>
+    <string name="known_voices_err_superseded">Nel frattempo questa voce è stata eliminata, registrata di nuovo o la funzione è stata spenta. Controlla e riprova.</string>
+    <string name="known_voices_err_not_found">Questa voce non è più sul gateway.</string>
+    <string name="known_voices_too_short_here">Registrati solo %1$d s, ne servono almeno %2$d. Non ho inviato nulla: leggi tutto il brano.</string>
+    <string name="known_voices_mic_denied">Per registrare una voce Manent ha bisogno del permesso del microfono.</string>
+
+    <string name="known_voices_off">Il riconoscimento delle altre voci è spento sul gateway. Chi lo gestisce può accenderlo impostando inference.recordings.knownVoices a match.</string>
+    <string name="known_voices_unsupported">Questo gateway non sa riconoscere altre voci: aggiornalo.</string>
+</resources>

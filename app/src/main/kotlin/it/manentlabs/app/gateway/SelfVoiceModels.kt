@@ -65,14 +65,14 @@ sealed interface SelfVoiceRefusal {
                 "SELF_VOICE_OFF" -> Off
                 "VOICES_UNAVAILABLE" -> VoicesUnavailable
                 "SELF_VOICE_UNREADABLE" -> Unreadable
-                "SELF_VOICE_TOO_SHORT" -> TooShort(server.detail.number("speechMs"), server.detail.number("minSpeechMs"))
+                "SELF_VOICE_TOO_SHORT" -> TooShort(server.detail.jsonLong("speechMs"), server.detail.jsonLong("minSpeechMs"))
                 "SELF_VOICE_SEVERAL_VOICES" -> SeveralVoices
                 "SELF_VOICE_SUPERSEDED" -> Superseded
                 else -> null
             }
         }
-
-        private fun JsonObject?.number(key: String): Long? =
-            (this?.get(key) as? JsonPrimitive)?.takeUnless { it.isString }?.let { it.longOrNull ?: it.content.toDoubleOrNull()?.toLong() }
     }
 }
+
+internal fun JsonObject?.jsonLong(key: String): Long? =
+    (this?.get(key) as? JsonPrimitive)?.takeUnless { it.isString }?.let { it.longOrNull ?: it.content.toDoubleOrNull()?.toLong() }

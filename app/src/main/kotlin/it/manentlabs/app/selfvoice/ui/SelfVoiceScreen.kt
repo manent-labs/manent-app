@@ -6,29 +6,17 @@ import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -41,14 +29,9 @@ import it.manentlabs.app.gateway.ui.GatewayText
 import it.manentlabs.app.recording.RecordingDates
 import it.manentlabs.app.selfvoice.SampleLength
 import it.manentlabs.app.selfvoice.SelfVoiceCheck
-import it.manentlabs.app.ui.theme.ChoiceChip
-import it.manentlabs.app.ui.theme.Eyebrow
 import it.manentlabs.app.ui.theme.Fine
 import it.manentlabs.app.ui.theme.Manent
 import it.manentlabs.app.ui.theme.ManentPage
-import it.manentlabs.app.ui.theme.ManentText
-import it.manentlabs.app.ui.theme.Panel
-import it.manentlabs.app.ui.theme.PrimaryButton
 import it.manentlabs.app.ui.theme.SecondaryButton
 import it.manentlabs.app.ui.theme.Section
 import it.manentlabs.app.ui.theme.StatusLine
@@ -187,67 +170,22 @@ private fun PassageSection(
     val minSeconds = SampleLength.seconds(status.minSpeechMs).toInt()
     Section(2, stringResource(R.string.self_voice_read_label), stringResource(R.string.self_voice_read_title)) {
         Fine(stringResource(R.string.self_voice_read_hint, minSeconds))
-        Panel {
-            Text(stringResource(R.string.self_voice_passage), style = MaterialTheme.typography.bodyLarge, color = Manent.colors.ink)
+        VoiceSampleControls(
+            minSpeechMs = status.minSpeechMs,
+            recordingElapsedMs = (take as? Take.Recording)?.elapsedMs,
+            sending = take == Take.Sending,
+            recordLabel = stringResource(if (status.profile != null) R.string.self_voice_record_again else R.string.self_voice_record),
+            recordEnabled = take == Take.Idle && status.ready && !micBusy,
+            micBusy = micBusy,
+            inputs = inputs,
+            inputHint = stringResource(R.string.self_voice_input_hint),
+            onRecord = onRecord,
+            onStop = onStop,
+            onCancel = onCancel,
+        )
+        if (notice != null) {
+            val good = notice == Notice.Enrolled || notice == Notice.Deleted
+            VoiceNoticeLine(SelfVoiceText.notice(notice), good, onDismiss)
         }
-        when (take) {
-            is Take.Recording -> {
-                StatusLine(stringResource(R.string.self_voice_recording), StatusTone.Live)
-                Row(verticalAlignment = Alignment.Bottom) {
-                    Text(SampleLength.clock(take.elapsedMs), style = ManentText.figure, color = Manent.colors.ink)
-                    Spacer(Modifier.width(12.dp))
-                    val reached = SampleLength.longEnough(take.elapsedMs, status.minSpeechMs)
-                    Fine(
-                        stringResource(R.string.self_voice_at_least, SampleLength.clock(status.minSpeechMs)),
-                        Modifier.padding(bottom = 8.dp),
-                        color = if (reached) Manent.colors.success else Manent.colors.muted,
-                    )
-                }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    PrimaryButton(stringResource(R.string.self_voice_stop_send), onStop)
-                    Spacer(Modifier.width(20.dp))
-                    TextAction(stringResource(R.string.self_voice_cancel), onCancel)
-                }
-            }
-            Take.Sending -> PrimaryButton(stringResource(R.string.self_voice_sending), {}, enabled = false)
-            Take.Idle, Take.Deleting -> {
-                if (inputs != null) InputChips(inputs)
-                val again = status.profile != null
-                PrimaryButton(
-                    stringResource(if (again) R.string.self_voice_record_again else R.string.self_voice_record),
-                    onRecord,
-                    enabled = take == Take.Idle && status.ready && !micBusy,
-                )
-                if (micBusy) Fine(stringResource(R.string.self_voice_mic_busy), color = Manent.colors.warning)
-            }
-        }
-        if (notice != null) NoticeLine(notice, onDismiss)
-    }
-}
-
-/** The wearable and the phone to choose from, while the wearable is linked. */
-private class InputPick(val current: RecordingInput, val wearableName: String, val onPick: (RecordingInput) -> Unit)
-
-@Composable
-private fun InputChips(pick: InputPick) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Eyebrow(stringResource(R.string.self_voice_input_label))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            ChoiceChip(pick.wearableName, pick.current == RecordingInput.WEARABLE, { pick.onPick(RecordingInput.WEARABLE) })
-            ChoiceChip(stringResource(R.string.self_voice_input_phone), pick.current == RecordingInput.PHONE, { pick.onPick(RecordingInput.PHONE) })
-        }
-        Fine(stringResource(R.string.self_voice_input_hint))
-    }
-}
-
-@Composable
-private fun NoticeLine(notice: Notice, onDismiss: () -> Unit) {
-    val good = notice == Notice.Enrolled || notice == Notice.Deleted
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Fine(SelfVoiceText.notice(notice), color = if (good) Manent.colors.success else Manent.colors.danger)
-        }
-        Spacer(Modifier.width(8.dp))
-        TextAction(stringResource(R.string.self_voice_dismiss), onDismiss)
     }
 }

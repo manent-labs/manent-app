@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The "Other voices" row in the Omnesis section on Home -->
+    <string name="known_voices_home_title">Other voices</string>
+    <string name="known_voices_home_hint">So that Omnesis recognises people you record often.</string>
+    <string name="known_voices_state_empty">None enrolled</string>
+    <plurals name="known_voices_state_count">
+        <item quantity="one">%1$d enrolled</item>
+        <item quantity="other">%1$d enrolled</item>
+    </plurals>
+    <plurals name="known_voices_state_stale_count">
+        <item quantity="one">%1$d needs updating</item>
+        <item quantity="other">%1$d need updating</item>
+    </plurals>
+    <string name="known_voices_open">Other voices</string>
+
+    <!-- The known-voices screen -->
+    <string name="known_voices_screen_title">Other voices</string>
+    <string name="known_voices_label">Voices</string>
+    <string name="known_voices_title">Teach Omnesis other voices</string>
+    <string name="known_voices_lede">Enrol people you record often, such as family members. Each reads a short passage aloud so the gateway recognises them in new recordings.</string>
+    <string name="known_voices_add">Add a voice</string>
+
+    <string name="known_voices_list_label">Enrolled</string>
+    <string name="known_voices_list_title">Saved voices</string>
+    <string name="known_voices_empty">No other voices enrolled yet.</string>
+    <string name="known_voices_unnamed">Removed person</string>
+    <string name="known_voices_stale">The gateway\'s voice model has changed: enrol this voice again.</string>
+    <string name="known_voices_enrol_again">Enrol again</string>
+    <string name="known_voices_delete">Delete</string>
+    <!-- %1$s: person's name -->
+    <string name="known_voices_delete_title">Delete %1$s\'s voice?</string>
+    <string name="known_voices_delete_title_plain">Delete this voice?</string>
+    <string name="known_voices_delete_body">The gateway will stop recognising them in new recordings until you enrol their voice again.</string>
+
+    <!-- Step 1: Who -->
+    <string name="known_voices_who_label">Who</string>
+    <string name="known_voices_who_title">Whose voice is this?</string>
+    <string name="known_voices_who_lede">Link this voice to someone in Omnesis, or enter their name.</string>
+    <string name="known_voices_who_person">Person in Omnesis</string>
+    <string name="known_voices_who_name">Enter a name</string>
+    <string name="known_voices_people_forbidden">This pairing cannot read people from Omnesis: enter a name instead.</string>
+    <string name="known_voices_search_label">Search people</string>
+    <string name="known_voices_search_placeholder">Type a name…</string>
+    <string name="known_voices_searching">Searching…</string>
+    <string name="known_voices_search_empty">No matching people found. You can switch to entering a name.</string>
+    <!-- %1$s: why -->
+    <string name="known_voices_search_failed">Could not search people: %1$s</string>
+    <string name="known_voices_person_enrolled_hint">Already has an enrolled voice</string>
+    <string name="known_voices_name_label">Name</string>
+    <string name="known_voices_name_placeholder">Their name</string>
+    <!-- %1$d: max characters -->
+    <string name="known_voices_name_hint">Up to %1$d characters.</string>
+    <!-- %1$d: max characters -->
+    <string name="known_voices_name_too_long">Keep the name under %1$d characters.</string>
+    <string name="known_voices_continue">Continue</string>
+
+    <!-- Step 2: Read aloud -->
+    <!-- %1$s: person's name -->
+    <string name="known_voices_read_title">Record %1$s\'s voice</string>
+    <string name="known_voices_read_title_plain">Record this voice</string>
+    <string name="known_voices_read_lede">Ask them to read the passage below aloud, alone and somewhere quiet.</string>
+    <!-- %1$d: seconds of speech the gateway needs -->
+    <string name="known_voices_read_hint">Read at a usual pace, all the way to the end: at least %1$d s of speech are needed.</string>
+    <string name="known_voices_input_hint">Pick what you record conversations with: Omnesis recognises voices best through the same microphone.</string>
+    <string name="known_voices_change_person">Back to who</string>
+
+    <!-- Notices and refusals -->
+    <!-- %1$s: person's name -->
+    <string name="known_voices_done">Done: %1$s\'s voice is enrolled.</string>
+    <string name="known_voices_done_plain">Done: the voice is enrolled.</string>
+    <string name="known_voices_deleted">The voice was deleted.</string>
+    <string name="known_voices_err_off">Recognising other voices has been switched off on the gateway.</string>
+    <string name="known_voices_err_several">More than one voice can be heard. Record one person alone, somewhere quiet.</string>
+    <string name="known_voices_err_superseded">Meanwhile this voice was deleted, enrolled again, or the feature was switched off. Check and try again.</string>
+    <string name="known_voices_err_not_found">This voice is no longer on the gateway.</string>
+    <!-- %1$d: seconds recorded; %2$d: seconds needed -->
+    <string name="known_voices_too_short_here">Only %1$d s recorded; at least %2$d are needed. Nothing was sent: read the whole passage.</string>
+    <string name="known_voices_mic_denied">Manent needs the microphone permission to record a voice.</string>
+
+    <!-- Unavailable states -->
+    <string name="known_voices_off">Recognising other voices is off on the gateway. Its owner can switch it on with inference.recordings.knownVoices set to match.</string>
+    <string name="known_voices_unsupported">This gateway cannot recognise other people\'s voices: update it.</string>
+</resources>

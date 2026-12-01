@@ -30,12 +30,13 @@ fun HomeScreen(
     onRecordings: () -> Unit,
     onVoiceCommands: () -> Unit,
     onSelfVoice: () -> Unit,
+    onKnownVoices: () -> Unit,
 ) {
     ManentPage {
         OmiSection(number = 1)
         RecordingsSection(number = 2, onOpen = onRecordings)
         VoiceSection(number = 3, onSettings = onVoiceCommands)
-        GatewaySection(number = 4, onConnect = onConnectGateway, onSelfVoice = onSelfVoice)
+        GatewaySection(number = 4, onConnect = onConnectGateway, onSelfVoice = onSelfVoice, onKnownVoices = onKnownVoices)
         Footer()
     }
 }

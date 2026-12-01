@@ -25,6 +25,7 @@ Everything is in one module, `app/`, package `it.manentlabs.app`:
 | `recording/` | The recorder, its foreground service, the upload queue and the worker that sends it to the gateway |
 | `gateway/` | A small client of the Omnesis gateway: pairing, certificate pinning, the calls the app makes |
 | `selfvoice/` | "Your voice": a sample of the user reading aloud, from the wearable or the phone, sent to the gateway so it recognises them in recordings |
+| `knownvoices/` | "Other voices": enrolling and managing voices of other people the user records often, linked to a person in Omnesis or to a name |
 | `voice/` | Wake words (openWakeWord models on ONNX Runtime), command capture, Home Assistant, Hermes Agent, webhooks, phone actions |
 | `speech/` | Replies read aloud |
 | `security/` | Secrets sealed with a key in the Android Keystore |
@@ -47,7 +48,9 @@ A release build is signed when `keystore.properties` (never committed) names the
 Optional, needed only to record conversations and for voice commands that go to a webhook,
 Hermes Agent or the phone (the gateway transcribes them). When the gateway looks for the
 user's own voice in recordings (`inference.recordings.selfVoice` set to `match`), Omnesis →
-Your voice records a short passage read aloud and sends it as the user's voice. On the gateway, recordings need
+Your voice records a short passage read aloud and sends it as the user's voice; when
+`inference.recordings.knownVoices` is set to `match`, Omnesis → Other voices manages and
+enrols voices of other people. On the gateway, recordings need
 `OMNESIS_EXPERIMENTAL=1` and transcription on. Pair the phone as a device of its own:
 
 ```

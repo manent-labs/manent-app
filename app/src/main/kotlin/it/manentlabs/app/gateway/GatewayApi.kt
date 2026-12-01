@@ -182,6 +182,39 @@ class GatewayApi internal constructor(
         clients.standard.exchange(request("recordings", "self-voice").delete().build()) {}
     }
 
+    /** E15: whether the gateway recognises other people's voices, and the voices it holds. */
+    suspend fun knownVoices(): KnownVoicesStatus {
+        val request = get("recordings", "voices").header("Cache-Control", "no-store").build()
+        return clients.standard.exchange(request) { GatewayJson.decodeFromString(KnownVoicesStatus.serializer(), it) }
+    }
+
+    /**
+     * E16: enrols another person's voice from [audio], an AAC clip in MPEG-4 of
+     * them reading aloud alone, or enrols [voiceId] again in place. The answer is
+     * the enrolled voice; a refusal is a [GatewayError.Server] whose code
+     * [KnownVoiceRefusal.of] reads.
+     */
+    suspend fun enrolKnownVoice(audio: File, who: KnownVoiceWho, voiceId: String? = null): KnownVoice {
+        val form = MultipartBody.Builder().setType(MultipartBody.FORM)
+            .addFormDataPart("audio", audio.name, audio.asRequestBody(AUDIO_MP4))
+            .apply {
+                when (who) {
+                    is KnownVoiceWho.Person -> addFormDataPart("personId", who.personId)
+                    is KnownVoiceWho.Name -> addFormDataPart("name", who.name.trim())
+                }
+                if (voiceId != null) addFormDataPart("voiceId", voiceId)
+            }
+            .build()
+        return clients.long.exchange(post(form, "recordings", "voices").build()) {
+            GatewayJson.decodeFromString(KnownVoice.serializer(), it)
+        }
+    }
+
+    /** E17: deletes one enrolled voice. A [GatewayError.NotFound] means it is already gone. */
+    suspend fun deleteKnownVoice(voiceId: String) {
+        clients.standard.exchange(request("recordings", "voices", voiceId).delete().build()) {}
+    }
+
     private fun decodeSpeakers(body: String) = GatewayJson.decodeFromString(SpeakerList.serializer(), body).speakers
 
     private inline fun <reified T> json(value: T): RequestBody =
